@@ -4,6 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -396,8 +397,8 @@ public final class FortuneManager {
         if (st.stillTicks >= 20 && st.stillTicks % 5 == 0) {
             int left = (limit - st.stillTicks + 19) / 20;
             ChatFormatting color = left > 10 ? ChatFormatting.YELLOW : ChatFormatting.RED;
-            p.displayClientMessage(
-                    Component.literal("Не стой на месте! Смерть через " + left + " с").withStyle(color), true);
+            p.connection.send(new ClientboundSetActionBarTextPacket(
+                    Component.literal("Не стой на месте! Смерть через " + left + " с").withStyle(color)));
         }
     }
 
