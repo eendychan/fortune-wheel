@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "fortunewheel",
+  "version": "${version}",
+  "name": "Fortune Wheel",
+  "description": "Каждые 20 минут колесо фортуны выбирает блок, предмет или действие, которое убивает игроков. Серверный мод: на клиенты ставить не нужно.",
+  "authors": ["Endychan"],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["dev.endychan.fortunewheel.FortuneWheelMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
