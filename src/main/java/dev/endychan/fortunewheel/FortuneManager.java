@@ -13,7 +13,6 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -232,7 +231,7 @@ public final class FortuneManager {
         if (bar != null) {
             bar.removeAllPlayers();
         }
-        bar = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
+        bar = new ServerBossEvent(UUID.randomUUID(), Component.empty(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
         bar.setVisible(true);
         updateBar();
 
@@ -439,9 +438,9 @@ public final class FortuneManager {
         if (attacker == null) {
             return;
         }
-        EntityType<?> type = attacker.getType();
-        if (type == EntityType.ZOMBIE || type == EntityType.HUSK
-                || type == EntityType.DROWNED || type == EntityType.ZOMBIE_VILLAGER) {
+        String type = BuiltInRegistries.ENTITY_TYPE.getKey(attacker.getType()).getPath();
+        if (type.equals("zombie") || type.equals("husk")
+                || type.equals("drowned") || type.equals("zombie_villager")) {
             violate(sp, r);
         }
     }
